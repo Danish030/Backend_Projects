@@ -53,6 +53,17 @@ app.post("/api/shorturl", function (req, res) {
   });
 });
 
+app.get("/api/shorturl/:id", function (req, res) {
+  const shortUrl = req.params.id;
+  const originalUrl = urlStore[shortUrl];
+
+  if (originalUrl) {
+    res.redirect(originalUrl);
+  } else {
+    res.json({ error: "No short URL found for given input" });
+  }
+});
+
 app.listen(port, function () {
   console.log(`Listening on port ${port}`);
 });
